@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SURA - Plataforma de Quejas y Reclamaciones</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>SURA - Sistema de Gestión PQR</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" onclick="mostrarPagina('formulario')">📝 Ingresar Caso</button>
+                <button class="nav-btn" onclick="mostrarPagina('casos')">📋 Ver Casos</button>
+                <button class="nav-btn" onclick="mostrarPagina('reportes')">📊 Reportes</button>
+                <button class="nav-btn" onclick="mostrarPagina('auditoria')">🔍 Auditoría</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Página Formulario -->
+        <div id="formulario" class="page active">
+            <div class="container">
+                <h2>Formulario de Ingreso de PQR</h2>
+                <form id="formPQR" class="form-pqr">
+                    <div class="form-section">
+                        <h3>Información del Caso</h3>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Tipo de Solicitud *</label>
+                                <div class="radio-group">
+                                    <label><input type="radio" name="tipo_solicitud" value="Queja" checked> Queja</label>
+                                    <label><input type="radio" name="tipo_solicitud" value="Petición"> Petición</label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Medio de Recepción *</label>
+                                <select name="medio_recepcion" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option value="Defensor del consumidor">Defensor del consumidor</option>
+                                    <option value="Derecho de petición">Derecho de petición</option>
+                                    <option value="Línea de servicio">Línea de servicio</option>
+                                    <option value="Redes sociales e influenciadores">Redes sociales e influenciadores</option>
+                                    <option value="Superfinanciera">Superfinanciera</option>
+                                    <option value="Supersalud">Supersalud</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Cobertura PQR *</label>
+                                <select name="cobertura_pqr" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option value="Accidentes Personales Complementario">Accidentes Personales Complementario</option>
+                                    <option value="Bancolombia Sufi">Bancolombia Sufi</option>
+                                    <option value="Educativo">Educativo</option>
+                                    <option value="Invalidez y Enfermedad Grave">Invalidez y Enfermedad Grave</option>
+                                    <option value="Otros Bancos">Otros Bancos</option>
+                                    <option value="Rentas">Rentas</option>
+                                    <option value="Vida">Vida</option>
+                                    <option value="Desempleo">Desempleo</option>
+                                    <option value="No Identificado">No Identificado</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Número de Reclamo ATR</label>
+                                <input type="text" name="numero_reclamo_atr" maxlength="13" placeholder="Máx 13 caracteres">
+                                <small>Se genera automáticamente si no se ingresa</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Datos del Cliente</h3>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Tipo de Documento *</label>
+                                <select name="tipo_documento_cliente" required>
+                                    <option value="CC">Cédula de Ciudadanía</option>
+                                    <option value="PEP">Pasaporte</option>
+                                    <option value="CE">Cédula de Extranjería</option>
+                                    <option value="TI">Tarjeta de Identidad</option>
+                                    <option value="RC">Registro Civil</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Número de Documento *</label>
+                                <input type="text" name="numero_documento" maxlength="20" required placeholder="Máx 20 caracteres">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Información de SalesForce y Vencimiento</h3>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Número de Caso SalesForce *</label>
+                                <input type="text" name="numero_salesforce" maxlength="14" required placeholder="Máx 14 caracteres">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Fecha de Vencimiento PQR *</label>
+                                <input type="date" name="fecha_vencimiento" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Consideraciones Adicionales</h3>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Probabilidad de Tutela</label>
+                                <div class="radio-group">
+                                    <label><input type="radio" name="probabilidad_tutela" value="Si"> Sí</label>
+                                    <label><input type="radio" name="probabilidad_tutela" value="No" checked> No</label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Requiere Carátula de Póliza</label>
+                                <div class="radio-group">
+                                    <label><input type="radio" name="requiere_caratula_poliza" value="Si"> Sí</label>
+                                    <label><input type="radio" name="requiere_caratula_poliza" value="No" checked> No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Comentarios</h3>
+                        <div class="form-group full">
+                            <label>Comentarios Adicionales</label>
+                            <textarea name="comentarios" rows="5" placeholder="Ingresa comentarios adicionales..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="limpiarFormulario()">Cancelar</button>
+                        <button type="submit" class="btn-primary">Guardar y Clasificar</button>
+                    </div>
+
+                    <div id="mensajeForm" class="message"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Página Casos -->
+        <div id="casos" class="page">
+            <div class="container">
+                <h2>Casos Ingresados</h2>
+
+                <div class="filtros">
+                    <input type="text" id="filtroNumero" placeholder="Buscar por número de reclamo...">
+                    <select id="filtroEstado">
+                        <option value="">Todos los estados</option>
+                        <option value="Ingresado">Ingresado</option>
+                        <option value="Clasificado">Clasificado</option>
+                        <option value="Asignado">Asignado</option>
+                        <option value="En proceso">En proceso</option>
+                        <option value="Cerrado">Cerrado</option>
+                    </select>
+                    <select id="filtroCobertura">
+                        <option value="">Todas las coberturas</option>
+                        <option value="Accidentes Personales Complementario">Accidentes Personales Complementario</option>
+                        <option value="Bancolombia Sufi">Bancolombia Sufi</option>
+                        <option value="Educativo">Educativo</option>
+                        <option value="Invalidez y Enfermedad Grave">Invalidez y Enfermedad Grave</option>
+                        <option value="Otros Bancos">Otros Bancos</option>
+                        <option value="Rentas">Rentas</option>
+                        <option value="Vida">Vida</option>
+                        <option value="Desempleo">Desempleo</option>
+                        <option value="No Identificado">No Identificado</option>
+                    </select>
+                    <button onclick="buscarCasos()" class="btn-primary">Buscar</button>
+                </div>
+
+                <div class="tabla-responsiva">
+                    <table id="tablaCasos" class="tabla">
+                        <thead>
+                            <tr>
+                                <th>Número Reclamo</th>
+                                <th>Tipo</th>
+                                <th>Documento</th>
+                                <th>Cobertura</th>
+                                <th>Estado</th>
+                                <th>Fecha Ingreso</th>
+                                <th>Vencimiento</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaCasosBody">
+                            <tr><td colspan="8" class="texto-centro">Cargando casos...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="paginacion" class="paginacion"></div>
+            </div>
+        </div>
+
+        <!-- Página Reportes -->
+        <div id="reportes" class="page">
+            <div class="container">
+                <h2>Reportes y Estadísticas</h2>
+
+                <div class="reportes-grid">
+                    <div class="card-stat">
+                        <h3>Total de Casos</h3>
+                        <p class="stat-numero" id="totalCasos">-</p>
+                    </div>
+                    <div class="card-stat">
+                        <h3>Casos Hoy</h3>
+                        <p class="stat-numero" id="casosHoy">-</p>
+                    </div>
+                    <div class="card-stat">
+                        <h3>Ingresados</h3>
+                        <p class="stat-numero" id="casosIngresados">-</p>
+                    </div>
+                    <div class="card-stat">
+                        <h3>Asignados</h3>
+                        <p class="stat-numero" id="casosAsignados">-</p>
+                    </div>
+                    <div class="card-stat">
+                        <h3>En Proceso</h3>
+                        <p class="stat-numero" id="casosEnProceso">-</p>
+                    </div>
+                    <div class="card-stat">
+                        <h3>Cerrados</h3>
+                        <p class="stat-numero" id="casosCerrados">-</p>
+                    </div>
+                </div>
+
+                <div class="reportes-section">
+                    <h3>Filtrar por Fecha</h3>
+                    <div class="form-row">
+                        <input type="date" id="fechaInicio">
+                        <input type="date" id="fechaFin">
+                        <button onclick="generarReportes()" class="btn-primary">Generar Reportes</button>
+                    </div>
+                </div>
+
+                <div id="contenedorReportes" class="reportes-container"></div>
+            </div>
+        </div>
+
+        <!-- Página Auditoría -->
+        <div id="auditoria" class="page">
+            <div class="container">
+                <h2>Registro de Auditoría</h2>
+
+                <div class="filtros">
+                    <select id="filtroTabla">
+                        <option value="">Todas las tablas</option>
+                        <option value="casos">Casos</option>
+                        <option value="asignaciones">Asignaciones</option>
+                    </select>
+                    <button onclick="cargarAuditoria()" class="btn-primary">Cargar</button>
+                </div>
+
+                <div class="tabla-responsiva">
+                    <table id="tablaAuditoria" class="tabla">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Tabla</th>
+                                <th>Acción</th>
+                                <th>Fecha</th>
+                                <th>Detalles</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaAuditoriaBody">
+                            <tr><td colspan="5" class="texto-centro">Cargando auditoría...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="paginacionAuditoria" class="paginacion"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Confirmación -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitulo">Confirmación</h3>
+                <button onclick="cerrarModal()" class="btn-cerrar">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+            <div class="modal-footer">
+                <button onclick="cerrarModal()" class="btn-secondary">Cerrar</button>
+                <button onclick="irAlDashboard()" class="btn-primary">Ver en Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 SURAMERICANA. Plataforma de Gestión de Quejas, Peticiones y Reclamos (PQR)</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
